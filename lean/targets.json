@@ -24,6 +24,30 @@
           "value": "定义方程逐行约束形式生成函数。猜想给出三次以上所有奇系数的下标特征，即与某个二次幂相差一。存在性断言保证这一奇偶性判据作用于实际存在的整数系数级数。"
         }
       },
+      "review": {
+        "boundary_cases": "At m = 1 the sum is the constant coefficient and equals 4^0 = 1. At n = 3 the source does not demand parity, consistent with the listed a(3) = 528. At k = 2 the minus case gives 3 and is excluded by the n bound, while the plus case gives 5. Natural subtraction is exact here because 2^k is greater than one.",
+        "correspondence": {
+          "conclusion": "The first conjunct asserts existence of an integer source. The second asserts the full biconditional between Odd (PowerSeries.coeff n A) and the existential disjunction n = 2 ^ k - 1 or n = 2 ^ k + 1 for a natural k with 1 < k.",
+          "correspondence": "The frozen README formulas and both decoded publication translations agree with the original COMMENTS and FORMULA (1)–(2). The denominator-cleared alternative is certified equivalent by the fixed theorem’s local hname_row, lines 82–115. The frozen predicates match the fixed IsSourceSeries and claim by identifier substitution alone.",
+          "definitions": "The source generating series has integer coefficients indexed from zero and constant coefficient one. The Lean predicate uses PowerSeries ℤ and PowerSeries.constantCoeff, and maps into ℚ before applying PowerSeries.rescale by the inverse of the positive row number.",
+          "hypotheses": "The row formula is required for every positive integer m, implemented as a natural m with 0 < m. The parity statement applies to every normalized integer source satisfying that formula and every natural coefficient index n with 3 < n.",
+          "reviewer": "site-review-dwusCRhcZrsYZZAVY17NUivXiMT1UqT8IZ-l85mgvYo",
+          "scope": "The target settles integer existence and the indicated parity for parameter four, in accordance with the archived preregistration. The additional reversion formulas, other parameters, triangle integrality, positivity and asymptotics have separate scope, and this target makes no claim about them.",
+          "source_statement": "OEIS A397594 COMMENTS, archived source.html line 200, explicitly conjectures oddness iff n is one below or above a power of two, with n > 3 and k > 1. FORMULA (1) at line 243 identifies the series, and OFFSET and EXAMPLE establish its zero-based normalization."
+        },
+        "dependencies": "The frozen target imports only Mathlib. The fixed proof references PowerSeriesNormalizedContraction and LinearExponentDyadicSupport with the row-normalization and parity owners. The exact source and proof file hashes are checked, and the current topic’s proof is submitted for pinned server-side elaboration and CI.",
+        "domains": "All series are formal over ℤ, indexed by natural degrees. Row computations take place in ℚ after the integer ring homomorphism. The row number m, degree n and exponent k have the exact integer-positive or natural lower bounds in the source.",
+        "evidence": {
+          "audit_sha256": "80fa38bca1fb6bf0ea1b10139e7ca49cfa33ad7c720f419507af8edab1f32a9a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f95bd0a0dd97d3c0af7cbce6a13be6e4a739328ee667bc428a775c4ab54d1bf8"
+        },
+        "nonvacuity": "The existential integer-source conjunct prevents a universal implication over an empty family. The archive labels existence as part of preregistration #22490, and the fixed theorem constructs a witness at lines 148–168.",
+        "preparer": "site-publication-66f2828ca7b4def28b2b55fc6279d568dc05e781",
+        "reviewer": "site-review-dwusCRhcZrsYZZAVY17NUivXiMT1UqT8IZ-l85mgvYo",
+        "source_sha256": "97395a0fcc63b6e847531a5e8dd70c12e9831ca5968917b226de229d8cf59794",
+        "target_digest": "f0d56816c3afdaa9640c148c6f4b80a24290ee0c647ee5246577c6167fe9d121"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "66f2828ca7b4def28b2b55fc6279d568dc05e781",
         "sha256": "97395a0fcc63b6e847531a5e8dd70c12e9831ca5968917b226de229d8cf59794"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f0d56816c3afdaa9640c148c6f4b80a24290ee0c647ee5246577c6167fe9d121"
     }
   }
