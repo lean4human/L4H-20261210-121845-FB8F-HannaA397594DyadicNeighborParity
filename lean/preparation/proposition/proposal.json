@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(x)=\\sum_{j\\ge 0}a(j)x^j\\in\\mathbb{Z}[[x]]$ with $a(0)=1$.",
+      "id": "integral-normalization",
+      "lean_fragment": "def HannaA397594IsSourceSeries (A : PowerSeries ℤ) : Prop :=\n  PowerSeries.constantCoeff A = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Call it a source series if, for every integer $m\\ge 1$, $$\\sum_{j=0}^{m-1}[x^j]A(x/m)^m=4^{m-1}.$$ Here $A(x/m)$ is formed by mapping the integer coefficients to $\\mathbb{Q}$ and rescaling the variable by $1/m$. All operations are formal power series operations.",
+      "id": "defining-row",
+      "lean_fragment": "    ∀ m : ℕ, 0 < m →\n      (Finset.range m).sum (fun j : ℕ => PowerSeries.coeff j\n        ((PowerSeries.rescale (((m : ℚ)⁻¹))\n          (A.map (Int.castRingHom ℚ))) ^ m)) = (4 : ℚ) ^ (m - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The source also lists the equivalent equation $[x^{m-1}]\\bigl(A(x)^m/(1-mx)\\bigr)=(4m)^{m-1}$.",
+      "id": "equivalent-row",
+      "lean_fragment": "    ∀ m : ℕ, 0 < m →\n      (Finset.range m).sum (fun j : ℕ => PowerSeries.coeff j\n        ((PowerSeries.rescale (((m : ℚ)⁻¹))\n          (A.map (Int.castRingHom ℚ))) ^ m)) = (4 : ℚ) ^ (m - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that an integer source series exists",
+      "id": "integer-existence",
+      "lean_fragment": "(∃ A : PowerSeries ℤ, HannaA397594IsSourceSeries A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every such $A(x)$ and every natural number $n>3$, $$a(n)\\text{ is odd}\\quad\\Longleftrightarrow\\quad \\exists k\\in\\mathbb{N},\\ k>1\\ \\text{ and }\\ (n=2^k-1\\ \\text{or}\\ n=2^k+1).$$",
+      "id": "parity-iff",
+      "lean_fragment": "    ∀ A : PowerSeries ℤ, HannaA397594IsSourceSeries A →\n      ∀ n : ℕ, 3 < n →\n        (Odd (PowerSeries.coeff n A) ↔\n          ∃ k : ℕ, 1 < k ∧ (n = 2 ^ k - 1 ∨ n = 2 ^ k + 1))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-66f2828ca7b4def28b2b55fc6279d568dc05e781",
+  "reading": {
+    "en": {
+      "contribution": "The formal target combines existence of a normalized integer formal power series satisfying every positive row with the two-way parity equivalence for every such series. It retains the parameter four, rational coefficient rescaling, and both strict index bounds.",
+      "credit": "Paul D. Hanna is credited for A397594 and the conjecture recorded in its COMMENTS section, with the entry dated 10 July 2026 and revision 15 identified by the archive. TrureTuring separately records the complete formal resolution in QuadrupledLinearExponentDyadicSupport.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "Hanna’s OEIS A397594 defines a series through the sum of the first m coefficients of the m-th power after rational rescaling. The conjecture asks for the exact support of odd coefficients above degree three, namely the indices one away from an integral power of two with exponent greater than one.",
+      "statement": "Prove that an integer source series exists and that for every such $A(x)$ and every natural number $n>3$, $$a(n)\\text{ is odd}\\quad\\Longleftrightarrow\\quad \\exists k\\in\\mathbb{N},\\ k>1\\ \\text{ and }\\ (n=2^k-1\\ \\text{or}\\ n=2^k+1).$$",
+      "title": "Hanna’s dyadic-neighbor parity conjecture for OEIS A397594"
+    },
+    "zh": {
+      "contribution": "形式化目标同时要求归一化的整数系数形式幂级数存在，并对每个符合定义的级数给出双向奇偶判据，保留参数 4、有理系数映射及缩放、所有正整数行和两个严格的下标界。",
+      "credit": "OEIS A397594 的提出者为 Paul D. Hanna，AUTHOR 栏日期为 2026 年 7 月 10 日，题源档案登记第 15 版。已有完整形式化解答归于 TrureTuring 固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4 中的 QuadrupledLinearExponentDyadicSupport.result。",
+      "motivation": "Hanna 的 OEIS A397594 通过每个正整数行中有理缩放后级数的前若干系数之和定义生成函数。猜想刻画次数严格大于三的奇系数：下标恰为某个指数大于一的 2 的幂加一或减一。",
+      "statement": "证明满足原文定义的整数系数级数存在，并且对每个这样的 $A(x)$ 以及每个自然数 $n>3$，系数 $a(n)$ 为奇数当且仅当存在自然数 $k>1$ 使得 $n=2^k-1$ 或 $n=2^k+1$。",
+      "title": "Hanna 的 OEIS A397594 二次幂相邻下标奇偶性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-121845-FB8F-HannaA397594DyadicNeighborParity",
+  "review_scope": {
+    "boundary_cases": "At m = 1 the sum is the constant coefficient and equals 4^0 = 1. At n = 3 the source does not demand parity, consistent with the listed a(3) = 528. At k = 2 the minus case gives 3 and is excluded by the n bound, while the plus case gives 5. Natural subtraction is exact here because 2^k is greater than one.",
+    "correspondence": {
+      "conclusion": "The first conjunct asserts existence of an integer source. The second asserts the full biconditional between Odd (PowerSeries.coeff n A) and the existential disjunction n = 2 ^ k - 1 or n = 2 ^ k + 1 for a natural k with 1 < k.",
+      "correspondence": "The frozen README formulas and both decoded publication translations agree with the original COMMENTS and FORMULA (1)–(2). The denominator-cleared alternative is certified equivalent by the fixed theorem’s local hname_row, lines 82–115. The frozen predicates match the fixed IsSourceSeries and claim by identifier substitution alone.",
+      "definitions": "The source generating series has integer coefficients indexed from zero and constant coefficient one. The Lean predicate uses PowerSeries ℤ and PowerSeries.constantCoeff, and maps into ℚ before applying PowerSeries.rescale by the inverse of the positive row number.",
+      "hypotheses": "The row formula is required for every positive integer m, implemented as a natural m with 0 < m. The parity statement applies to every normalized integer source satisfying that formula and every natural coefficient index n with 3 < n.",
+      "reviewer": "site-review-dwusCRhcZrsYZZAVY17NUivXiMT1UqT8IZ-l85mgvYo",
+      "scope": "The target settles integer existence and the indicated parity for parameter four, in accordance with the archived preregistration. The additional reversion formulas, other parameters, triangle integrality, positivity and asymptotics have separate scope, and this target makes no claim about them.",
+      "source_statement": "OEIS A397594 COMMENTS, archived source.html line 200, explicitly conjectures oddness iff n is one below or above a power of two, with n > 3 and k > 1. FORMULA (1) at line 243 identifies the series, and OFFSET and EXAMPLE establish its zero-based normalization."
+    },
+    "dependencies": "The frozen target imports only Mathlib. The fixed proof references PowerSeriesNormalizedContraction and LinearExponentDyadicSupport with the row-normalization and parity owners. The exact source and proof file hashes are checked, and the current topic’s proof is submitted for pinned server-side elaboration and CI.",
+    "domains": "All series are formal over ℤ, indexed by natural degrees. Row computations take place in ℚ after the integer ring homomorphism. The row number m, degree n and exponent k have the exact integer-positive or natural lower bounds in the source.",
+    "nonvacuity": "The existential integer-source conjunct prevents a universal implication over an empty family. The archive labels existence as part of preregistration #22490, and the fixed theorem constructs a witness at lines 148–168.",
+    "preparer": "site-publication-66f2828ca7b4def28b2b55fc6279d568dc05e781",
+    "reviewer": "site-review-dwusCRhcZrsYZZAVY17NUivXiMT1UqT8IZ-l85mgvYo",
+    "source_sha256": "97395a0fcc63b6e847531a5e8dd70c12e9831ca5968917b226de229d8cf59794",
+    "target_digest": "f0d56816c3afdaa9640c148c6f4b80a24290ee0c647ee5246577c6167fe9d121"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "A397594, revision 15 (as recorded in the TrureTuring problem archive), COMMENTS, “Conjecture: for n > 3, a(n) is odd iff n is of the form 2^k-1 or 2^k+1 (k > 1).” The defining identity is FORMULA (1), with offset and constant coefficient given in OFFSET and EXAMPLE. FORMULA (2) is the equivalent denominator-cleared identity.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna is the author of the OEIS entry, dated 10 July 2026. The TrureTuring problem archive records the original parity conjecture in revision 15 and the full formal resolution in the fixed declaration D5.S1.Recurrence.LinearRows.QuadrupledLinearExponentDyadicSupport.result. The existential conjunct expresses integer existence of the source series used in the conjecture.",
+    "revision": "66f2828ca7b4def28b2b55fc6279d568dc05e781",
+    "sha256": "97395a0fcc63b6e847531a5e8dd70c12e9831ca5968917b226de229d8cf59794"
+  },
+  "source_digest": "97395a0fcc63b6e847531a5e8dd70c12e9831ca5968917b226de229d8cf59794",
+  "sources": {
+    "README.md": {
+      "sha256": "97395a0fcc63b6e847531a5e8dd70c12e9831ca5968917b226de229d8cf59794"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef HannaA397594IsSourceSeries (A : PowerSeries ℤ) : Prop :=\n  PowerSeries.constantCoeff A = 1 ∧\n    ∀ m : ℕ, 0 < m →\n      (Finset.range m).sum (fun j : ℕ => PowerSeries.coeff j\n        ((PowerSeries.rescale (((m : ℚ)⁻¹))\n          (A.map (Int.castRingHom ℚ))) ^ m)) = (4 : ℚ) ^ (m - 1)\n\ndef wishpool_target_prop : Prop :=\n  (∃ A : PowerSeries ℤ, HannaA397594IsSourceSeries A) ∧\n    ∀ A : PowerSeries ℤ, HannaA397594IsSourceSeries A →\n      ∀ n : ℕ, 3 < n →\n        (Odd (PowerSeries.coeff n A) ↔\n          ∃ k : ℕ, 1 < k ∧ (n = 2 ^ k - 1 ∨ n = 2 ^ k + 1))\n",
+    "state": "preparing",
+    "target_digest": "f0d56816c3afdaa9640c148c6f4b80a24290ee0c647ee5246577c6167fe9d121"
+  },
+  "target_id": "proposition"
+}

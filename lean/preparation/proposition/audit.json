@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The degree-zero coefficient is explicitly one. The positive row m = 1 repeats this constraint, consistent with EXAMPLE at source.html line 289.",
+      "clause": "integral-normalization",
+      "conclusion": "The frozen auxiliary predicate preserves the integer series and constant-one requirements before it adds the defining row equations, exactly as in the source.",
+      "definitions": "The source starts with coefficient one at offset zero, as shown at source.html lines 148, 184 and 269. PowerSeries.constantCoeff A = 1 is the same normalization.",
+      "dependencies": "PowerSeries ℤ and constantCoeff are Mathlib notions. The fixed upstream definition at lines 41–42 has the same types and constant coefficient equation.",
+      "hypotheses": "Integer coefficients and a constant coefficient of one are part of the definition of a source series. No finite support or analytic convergence condition is imposed.",
+      "nonvacuity": "The target additionally requires an actual series satisfying this predicate. Its use in the parity implication is therefore accompanied by an explicit existence obligation.",
+      "quantifiers": "The series argument A has type PowerSeries ℤ, so every coefficient is an integer and each index belongs to the natural degrees, including zero.",
+      "scope_and_credit": "This normalization is drawn from Hanna’s generating series at OEIS A397594, with offset zero and the initial example, and the archive records it as a binding convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m = 1 the range has just j = 0 and the right side is one. At m = 0 the source equation is not required, and the Lean antecedent excludes that row.",
+      "clause": "defining-row",
+      "conclusion": "The rational sum equals (4 : ℚ)^(m−1), matching source.html line 243 with its original row index n renamed to m and summation index k renamed to j.",
+      "definitions": "PowerSeries.rescale by (m : ℚ)⁻¹ after A.map (Int.castRingHom ℚ), then raising to power m and taking coeff j, expresses the source A(x/m)^m coefficient in ℚ.",
+      "dependencies": "The target uses Mathlib’s coefficient, series power, rescale, integer-to-rational homomorphism, and finite sum operations. Fixed IsSourceSeries lines 43–46 use the identical expressions.",
+      "hypotheses": "The row is part of the normalized integer-source predicate, and the condition 0 < m ensures that the rational rescaling divisor is nonzero.",
+      "nonvacuity": "The existence conjunct requires satisfaction of every row at once. The fixed declaration establishes such a series using its integer fixed-point construction.",
+      "quantifiers": "For every integer m ≥ 1 the Lean quantifier ranges over m : ℕ with 0 < m. Finset.range m contains exactly j = 0 through m−1, with no finite upper bound on m.",
+      "scope_and_credit": "FORMULA (1) in A397594 is the defining identity for parameter four. All of its rows are retained, with no replacement by the parameter-two or homogeneous source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m = 1 both formula forms read a(0) = 1, and the multiplier is m^0 = 1. The strict positive-row condition also ensures the degree m−1 is a natural index.",
+      "clause": "equivalent-row",
+      "conclusion": "Multiplying the row equality by m^(m−1) gives the right side (4m)^(m−1). The equivalence hname_row in the fixed result at lines 82–115 certifies this source correspondence.",
+      "definitions": "The coefficient of degree m−1 of A(x)^m divided by 1−mx is a formal coefficient with a unit constant-term denominator. It equals the rescaled sum multiplied by m^(m−1).",
+      "dependencies": "The fixed proof’s hscale and hname_row use the coefficient-rescale identity, the geometric formal inverse, and cancellation of a nonzero rational power. The fragment expresses FORMULA (1), which is equivalent to FORMULA (2).",
+      "hypotheses": "For the positive row m this multiplier is nonzero, and the denominator 1−mx has constant term one. Both features allow the equivalent formal expression.",
+      "nonvacuity": "The alternate equation describes precisely the same normalized source class according to hname_row, and integer-source existence is retained in the frozen target.",
+      "quantifiers": "The alternative FORMULA (2) holds for every positive row m, the same domain as the rescaled sum in the defining identity represented by the Lean fragment.",
+      "scope_and_credit": "Hanna’s FORMULA (2) at source.html line 245 is included as an equivalent explanatory equation. The reversion equations (3) and (4) are separate assertions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witness has a coefficient at every natural index including zero, and satisfies the row m = 1 as well as all higher positive rows.",
+      "clause": "integer-existence",
+      "conclusion": "The existential asserts that the integer formal series described by the source actually exists, as required by the archive’s statement echo and preregistration #22490.",
+      "definitions": "HannaA397594IsSourceSeries expands to constant coefficient one and the full rational row identity. The existential quantifier uses this predicate without modification.",
+      "dependencies": "The pinned upstream claim first conjunct is identical after renaming. Its result obtains the integer fixed point and A_source at lines 148–168, so the submitted reference supplies the complete existence obligation.",
+      "hypotheses": "The target asks unconditionally for an integer witness, with the same normalization and parameter-four equations as the OEIS sequence definition.",
+      "nonvacuity": "A universal parity implication would also hold if no source satisfied the predicate. This explicit existential rules out that degeneracy and is part of the frozen claim.",
+      "quantifiers": "The first target conjunct is an existential over PowerSeries ℤ, requiring one witness obeying the entire source predicate with its universally quantified positive rows.",
+      "scope_and_credit": "The original OEIS definition presupposes the series, and TrureTuring’s preregistration adds explicit existence to certify that interpretation. The supplied theorem proves existence while uniqueness is a further prose consequence recorded in the archive.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source excludes n = 3, where k = 2 yields the minus neighbor but a(3) = 528. With k = 2 the plus neighbor 5 remains in scope. Natural subtraction agrees with ordinary subtraction as 2^k ≥ 4.",
+      "clause": "parity-iff",
+      "conclusion": "Both directions of the conjecture are retained: oddness implies a dyadic-neighbor index and every such index within the permitted range has odd coefficient.",
+      "definitions": "Odd (PowerSeries.coeff n A) is the integer oddness of a(n). The right side is a disjunction of exact natural equalities with a power of two plus or minus one.",
+      "dependencies": "The pinned result has the identical universal conjunct at lines 50–53. Its proof applies the existing normalized comparison modulo two and hanna_conjecture at lines 169–194. The topic solution directly references result.",
+      "hypotheses": "A must obey the normalized source predicate for parameter four, and n must be strictly greater than three. The bound on k is strictly greater than one, as in the COMMENTS.",
+      "nonvacuity": "The separate existence conjunct ensures that there is an integer source to which the universal parity criterion applies. The bound allows arbitrarily high indices.",
+      "quantifiers": "The second target conjunct ranges over every integer source A and every n : ℕ with 3 < n. The existence of a natural k with 1 < k is inside the right side of the biconditional.",
+      "scope_and_credit": "The original conjecture is explicitly labeled in Hanna’s A397594 COMMENTS at line 200. TrureTuring’s result supplies its complete parameter-four resolution. Parity of different parameter choices and other source assertions are outside this claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f95bd0a0dd97d3c0af7cbce6a13be6e4a739328ee667bc428a775c4ab54d1bf8",
+  "repository": "lean4human/L4H-20261210-121845-FB8F-HannaA397594DyadicNeighborParity",
+  "reviewer_operation": "site-review-dwusCRhcZrsYZZAVY17NUivXiMT1UqT8IZ-l85mgvYo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived OEIS A397594 entry contains exactly one explicitly labeled conjecture, at COMMENTS line 200. Its sequence is identified by the name line 131 and FORMULA (1)–(2) at lines 243–245, with OFFSET line 184 and EXAMPLE lines 269–301 fixing the zero degree and normalization. The five anchored clauses account for the integer domain, normalization, all positive rational rows, equivalent denominator-cleared form, integer-source existence required by the archive’s preregistration, and the complete universal biconditional. The remaining reversion formulas, parameter triangle expansion, asymptotic formula and examples are stated separately in the source. The archive lists further directions concerning arbitrary even parameters, triangle integrality, positivity and asymptotics, which have been recorded at their own coordinates and are outside the exact parity claim. The fixed TrureTuring declaration covers both conjuncts, with proposer and later formal resolution credited separately.",
+  "source_digest": "97395a0fcc63b6e847531a5e8dd70c12e9831ca5968917b226de229d8cf59794",
+  "target_id": "proposition"
+}
